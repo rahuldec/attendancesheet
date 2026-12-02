@@ -1,5 +1,6 @@
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
+import { useState, useMemo } from 'react';
 
 interface Student {
   _id: string;
@@ -90,7 +91,18 @@ export default function Home({
   schoolAffiliation,
   examLabel,
 }: Props) {
-  const pages = chunkArray(students, 4);
+  const courses = useMemo(() => {
+    const set = new Set(students.map(getCourse).filter(c => c !== '—'));
+    return ['All', ...Array.from(set).sort()];
+  }, [students]);
+
+  const [selectedCourse, setSelectedCourse] = useState('All');
+
+  const filtered = selectedCourse === 'All'
+    ? students
+    : students.filter(s => getCourse(s) === selectedCourse);
+
+  const pages = chunkArray(filtered, 4);
 
   const SCHOOL_LOGO = 'https://okiedokie-erp-images.s3.ap-south-1.amazonaws.com/GNAVLKB/2026/04/logo/c126d4d689be2ad475ee-aeb9f3fd1d398ac5eedc-GITA_NIKETAN_AWASIYA_VIDYALAYA-logo%20(1).png';
   const FAVICON = 'https://okiedokie-erp-images.s3.ap-south-1.amazonaws.com/Okie%20Dokie/2025/12/sourceURL/26aebcbe10f4ac5a3e8b-611ed1b9032568edd4f3-Okie_Dokie_App_icon__2___2_-removebg-preview.png';
@@ -194,6 +206,18 @@ export default function Home({
             border-color: rgba(239,68,68,0.3);
             color: #f87171;
           }
+          .course-select {
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+          }
+          .course-select option { background: #1e3a5f; color: #fff; }
 
           /* ── Page wrap ──────────────────────────── */
           .page-wrap {
@@ -371,8 +395,19 @@ export default function Home({
             <span>Attendance Sheet</span>
           </div>
           <div className="topbar-actions">
+            {!error && courses.length > 2 && (
+              <select
+                className="course-select"
+                value={selectedCourse}
+                onChange={e => setSelectedCourse(e.target.value)}
+              >
+                {courses.map(c => (
+                  <option key={c} value={c}>{c === 'All' ? `All Classes` : c}</option>
+                ))}
+              </select>
+            )}
             <span className={`badge ${error ? 'badge-err' : ''}`}>
-              {error ? `Error` : `${total} students`}
+              {error ? `Error` : `${filtered.length} student${filtered.length !== 1 ? 's' : ''}`}
             </span>
             <button className="btn btn-secondary" onClick={() => window.location.reload()}>
               ↺ Refresh
