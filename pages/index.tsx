@@ -107,7 +107,7 @@ export default function Home({
     ? students
     : students.filter(s => getCourse(s) === selectedCourse);
 
-  const pages = chunkArray(filtered, 5);
+  const pages = chunkArray(filtered, 4);
 
   const SCHOOL_LOGO = 'https://okiedokie-erp-images.s3.ap-south-1.amazonaws.com/GNAVLKB/2026/04/logo/c126d4d689be2ad475ee-aeb9f3fd1d398ac5eedc-GITA_NIKETAN_AWASIYA_VIDYALAYA-logo%20(1).png';
   const FAVICON = 'https://okiedokie-erp-images.s3.ap-south-1.amazonaws.com/Okie%20Dokie/2025/12/sourceURL/26aebcbe10f4ac5a3e8b-611ed1b9032568edd4f3-Okie_Dokie_App_icon__2___2_-removebg-preview.png';
@@ -236,7 +236,7 @@ export default function Home({
             min-height: 297mm;
             margin: 0 auto 24px;
             background: #fff;
-            padding: 8mm 10mm 6mm;
+            padding: 10mm 10mm 8mm;
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             border-radius: 4px;
           }
@@ -245,50 +245,50 @@ export default function Home({
           .school-header {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
+            gap: 10px;
+            margin-bottom: 6px;
             border-bottom: 2px solid #1e3a5f;
-            padding-bottom: 4px;
+            padding-bottom: 6px;
           }
           .school-logo {
-            width: 46px;
-            height: 46px;
+            width: 52px;
+            height: 52px;
             object-fit: contain;
             flex-shrink: 0;
           }
           .school-info { text-align: center; flex: 1; }
-          .school-name { font-size: 14pt; font-weight: 900; letter-spacing: 0.5px; color: #1e3a5f; line-height: 1.2; }
-          .school-addr { font-size: 8.5pt; color: #334155; margin-top: 1px; }
-          .school-web { font-size: 7.5pt; color: #64748b; }
+          .school-name { font-size: 15pt; font-weight: 900; letter-spacing: 0.5px; color: #1e3a5f; line-height: 1.2; }
+          .school-addr { font-size: 9pt; color: #334155; margin-top: 1px; }
+          .school-web { font-size: 8pt; color: #64748b; }
 
           /* ── Meta row ───────────────────────────── */
           .meta-row {
             display: flex;
             justify-content: space-between;
-            font-size: 8pt;
+            font-size: 8.5pt;
             color: #475569;
-            margin: 3px 0 2px;
+            margin: 4px 0 2px;
           }
 
           /* ── Sheet title ────────────────────────── */
           .sheet-title {
             text-align: center;
-            font-size: 11.5pt;
+            font-size: 13pt;
             font-weight: 800;
-            margin: 3px 0;
+            margin: 5px 0;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: #0f172a;
             border-top: 1px solid #cbd5e1;
             border-bottom: 1px solid #cbd5e1;
-            padding: 2px 0;
+            padding: 3px 0;
           }
 
           /* ── Student table ──────────────────────── */
-          .student-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+          .student-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
           .student-row { border: 1.5px solid #334155; }
           .student-row + .student-row { border-top: none; }
-          .student-cell { vertical-align: top; padding: 5px 6px; }
+          .student-cell { vertical-align: top; padding: 6px 7px; }
           .student-left { width: 54%; border-right: 1px solid #334155; }
           .student-right { width: 44%; }
 
@@ -296,48 +296,48 @@ export default function Home({
             display: inline-block;
             background: #1e3a5f;
             color: #fff;
-            font-size: 6.5pt;
+            font-size: 7pt;
             font-weight: 700;
             border-radius: 50%;
-            width: 14px;
-            height: 14px;
-            line-height: 14px;
+            width: 16px;
+            height: 16px;
+            line-height: 16px;
             text-align: center;
             margin-right: 4px;
             vertical-align: middle;
           }
 
-          .field-row { margin-bottom: 3px; }
+          .field-row { margin-bottom: 4px; }
           .field-label {
-            font-size: 7pt;
+            font-size: 7.5pt;
             color: #64748b;
-            min-width: 86px;
+            min-width: 88px;
             display: inline-block;
             text-transform: uppercase;
             letter-spacing: 0.3px;
           }
           .field-value {
-            font-size: 8.5pt;
+            font-size: 9pt;
             font-weight: 700;
             color: #0f172a;
             border-bottom: 1px solid #cbd5e1;
             display: inline-block;
-            min-width: 108px;
+            min-width: 110px;
             line-height: 1.4;
           }
 
           /* ── Photo cell ─────────────────────────── */
           .photo-cell {
-            width: 66px;
+            width: 72px;
             text-align: center;
-            padding: 4px 3px;
+            padding: 5px 4px;
             border-left: 1px solid #334155;
             border-right: 1px solid #334155;
             vertical-align: top;
           }
           .photo-box {
-            width: 56px;
-            height: 70px;
+            width: 62px;
+            height: 78px;
             border: 1.5px solid #94a3b8;
             border-radius: 2px;
             display: flex;
@@ -350,12 +350,12 @@ export default function Home({
           .photo-placeholder { font-size: 7pt; color: #94a3b8; text-align: center; }
 
           /* ── Signature ──────────────────────────── */
-          .sig-label { font-size: 7pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; }
+          .sig-label { font-size: 7.5pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; }
           .sig-box {
             border: 1px solid #94a3b8;
             border-radius: 2px;
-            height: 32px;
-            margin-top: 3px;
+            height: 36px;
+            margin-top: 4px;
             background: #fafafa;
           }
 
@@ -364,9 +364,9 @@ export default function Home({
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 14px;
+            margin-top: 8px;
             border-top: 1.5px solid #334155;
-            padding-top: 8px;
+            padding-top: 5px;
             font-size: 8.5pt;
             color: #0f172a;
           }
