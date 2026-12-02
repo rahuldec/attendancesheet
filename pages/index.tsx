@@ -457,7 +457,7 @@ export default function Home({
                 <div className="school-web">{schoolWebsite}</div>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={SCHOOL_LOGO} alt="logo" className="school-logo" />
+              <img src={FAVICON} alt="OkieDokie" className="school-logo" />
             </div>
 
             <div className="meta-row">
