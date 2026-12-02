@@ -70,7 +70,12 @@ function getMobile(s: Student): string {
   return String(s.phone || s.mobile || s.fatherMobile || s.mobileNo || s.contactNo || '—');
 }
 function getCourse(s: Student): string {
-  return String(s.course || s.stream || '—');
+  const course = String(s.course || s.stream || '—');
+  const stream = String(s.stream || '');
+  if ((course === 'Class 11' || course === 'Class 12') && stream && stream !== course) {
+    return `${course} - ${stream}`;
+  }
+  return course;
 }
 
 function chunkArray<T>(arr: T[], size: number): T[][] {
