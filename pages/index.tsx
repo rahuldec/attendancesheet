@@ -70,7 +70,7 @@ function getMobile(s: Student): string {
   return String(s.phone || s.mobile || s.fatherMobile || s.mobileNo || s.contactNo || '—');
 }
 function getCourse(s: Student): string {
-  return String(s.stream || s.course || '—');
+  return String(s.course || s.stream || '—');
 }
 
 function chunkArray<T>(arr: T[], size: number): T[][] {
