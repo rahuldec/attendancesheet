@@ -364,9 +364,9 @@ export default function Home({
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 14px;
+            margin-top: 24px;
             border-top: 1.5px solid #334155;
-            padding-top: 8px;
+            padding-top: 10px;
             font-size: 8.5pt;
             color: #0f172a;
           }
