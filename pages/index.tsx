@@ -121,12 +121,14 @@ export default function Home({
           * { box-sizing: border-box; }
 
           /* ── Print ─────────────────────────────── */
+          @page { margin: 10mm; }
           @media print {
             .no-print { display: none !important; }
             body { margin: 0; background: #fff; }
             .page-wrap { background: transparent; padding: 0; }
-            .page { margin: 0; box-shadow: none; border-radius: 0; }
+            .page { margin: 0; box-shadow: none; border-radius: 0; min-height: 0 !important; }
             .page-break { page-break-after: always; }
+            .footer-row { page-break-before: avoid; break-before: avoid; }
           }
 
           /* ── Base ───────────────────────────────── */
