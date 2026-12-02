@@ -364,11 +364,13 @@ export default function Home({
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 24px;
+            margin-top: 16px;
             border-top: 1.5px solid #334155;
             padding-top: 10px;
             font-size: 8.5pt;
             color: #0f172a;
+            page-break-before: avoid;
+            break-before: avoid;
           }
           .footer-item { flex: 1; }
 
