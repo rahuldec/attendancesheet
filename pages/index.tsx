@@ -226,7 +226,7 @@ export default function Home({
 
           /* ── Page wrap ──────────────────────────── */
           .page-wrap {
-            background: #0f172a;
+            background: #cbd5e1;
             padding: 28px 16px 48px;
           }
 
@@ -354,8 +354,8 @@ export default function Home({
           .sig-box {
             border: 1px solid #94a3b8;
             border-radius: 2px;
-            height: 32px;
-            margin-top: 3px;
+            height: 42px;
+            margin-top: 4px;
             background: #fafafa;
           }
 
@@ -516,7 +516,7 @@ export default function Home({
                         <span className="field-label">Mobile</span>
                         <span className="field-value">{getMobile(student)}</span>
                       </div>
-                      <div className="field-row" style={{ marginTop: 6 }}>
+                      <div className="field-row" style={{ marginTop: 10 }}>
                         <span className="sig-label">Candidate Signature</span>
                         <div className="sig-box" />
                       </div>
